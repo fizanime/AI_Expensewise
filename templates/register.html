@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Register - ExpenseWise{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <h2>Create Your ExpenseWise Account</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" name="age" min="18" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label for="region">Region/Country *</label>
+                <select id="region" name="region" required>
+                    <option value="">Select your region</option>
+                    <option value="US">United States</option>
+                    <option value="Canada">Canada</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="India">India</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Japan">Japan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ethical_preference">Investment Ethics Preference *</label>
+                <select id="ethical_preference" name="ethical_preference" required>
+                    <option value="">Select your preference</option>
+                    <option value="sustainable">Sustainable & ESG Investing</option>
+                    <option value="tech">Tech & Growth Focused</option>
+                    <option value="mixed">Mixed/Balanced</option>
+                    <option value="conservative">Conservative & Safe</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Create Account</button>
+            <p class="login-link">Already have an account? <a href="/login">Sign in here</a></p>
+        </form>
+
+        <div id="registerMessage" class="message"></div>
+    </div>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        age: document.getElementById('age').value,
+        region: document.getElementById('region').value,
+        ethical_preference: document.getElementById('ethical_preference').value
+    };
+
+    try {
+        const response = await fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+            showMessage('Registration successful! Redirecting to dashboard...', 'success');
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 1500);
+        } else {
+            showMessage('Registration failed: ' + data.error, 'error');
+        }
+    } catch (error) {
+        showMessage('Error: ' + error.message, 'error');
+    }
+});
+
+function showMessage(msg, type) {
+    const msgDiv = document.getElementById('registerMessage');
+    msgDiv.textContent = msg;
+    msgDiv.className = 'message ' + type;
+}
+</script>
+{% endblock %}

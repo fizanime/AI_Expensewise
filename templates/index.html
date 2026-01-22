@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}ExpenseWise - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Your AI-Powered Financial Companion</h1>
+        <p>Get personalized financial insights, spending recommendations, and investment advice powered by AI.</p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="/register" class="cta-button">Create New Account</a>
+            <a href="/login" class="cta-button" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: 2px solid #667eea;">Sign In</a>
+        </div>
+    </div>
+</div>
+
+<section class="features">
+    <div class="container">
+        <h2>What ExpenseWise Offers</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📊 Financial Analysis</h3>
+                <p>Get a clear overview of your financial health, including income, expenses, loans, and credit card usage.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔍 Spending Patterns</h3>
+                <p>Discover where your money goes and identify overspending areas with AI-powered analysis.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💼 Investment Advice</h3>
+                <p>Get personalized investment recommendations based on your age, region, and ethical preferences.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Action Plans</h3>
+                <p>Receive actionable steps to improve your finances with encouragement from your financial wellness coach.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 Smart UI Design</h3>
+                <p>AI-powered recommendations for the best dashboard visualizations for your unique situation.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Secure & Private</h3>
+                <p>Your financial data is secure and never shared with third parties.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Register</h3>
+                <p>Create your account with basic information</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Financial Data</h3>
+                <p>Input your salary, expenses, loans, and credit cards</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get AI Analysis</h3>
+                <p>Receive comprehensive financial insights from our AI agents</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Take Action</h3>
+                <p>Follow personalized recommendations to improve your finances</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
